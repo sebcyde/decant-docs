@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% if page.title and page.title != site.title %}{{ page.title }} · {% endif %}Decant for Confluence</title>
+    <meta name="description" content="{{ page.description | default: site.description }}" />
+    <link rel="icon" href="{{ '/assets/brand/decant-logo-144.png' | relative_url }}" />
+    <link rel="stylesheet" href="{{ '/assets/css/decant.css' | relative_url }}" />
+  </head>
+  <body>
+    <header class="bar">
+      <div class="bar__inner">
+        <a class="brand" href="{{ '/' | relative_url }}" aria-label="Decant home">
+          <svg class="brand__mark" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 2h4.8M10.3 2v5.1C6.9 8.4 4.6 11.6 4.6 15.2a7.4 7.4 0 0 0 14.8 0c0-3.6-2.3-6.8-5.7-8.1V2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /><path d="M5.4 14.2c2.2-1.1 4.4-1.1 6.6 0s4.4 1.1 6.6 0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.8" /></svg>
+          <span class="brand__word">Decant</span>
+          <span class="brand__tag">for Confluence</span>
+        </a>
+        <nav class="bar__nav" aria-label="Main">
+          <a href="{{ '/getting-started' | relative_url }}">Guides</a>
+          <a href="{{ '/faq' | relative_url }}">FAQ</a>
+          <a class="bar__cta" href="{{ '/support' | relative_url }}">Support</a>
+        </nav>
+      </div>
+    </header>
+
+    {% if page.url == "/" %}
+      {{ content }}
+    {% else %}
+      <div class="page">
+        <aside class="side" aria-label="Guides">
+          <p class="side__label">Guides</p>
+          <ul>
+            {% assign guides = "getting-started|Getting started,writing-markdown|Writing markdown,importing-and-exporting|Importing and exporting,git-sync|Sync from Git,faq|FAQ and troubleshooting,support|Support,privacy-policy|Privacy policy,eula|Licence agreement,data-security|Security and data handling" | split: "," %}
+            {% for g in guides %}
+              {% assign parts = g | split: "|" %}
+              {% assign href = "/" | append: parts[0] %}
+              {% assign href_html = href | append: ".html" %}
+              <li><a href="{{ href | relative_url }}" {% if page.url == href or page.url == href_html %}aria-current="page"{% endif %}>{{ parts[1] }}</a></li>
+            {% endfor %}
+          </ul>
+        </aside>
+        <main class="doc">
+          <h1>{{ page.title }}</h1>
+          {{ content }}
+        </main>
+      </div>
+    {% endif %}
+
+    <footer class="foot">
+      <div class="foot__inner">
+        <span class="foot__brand">Decant</span>
+        <span>Markdown for Confluence · Runs on Atlassian Forge</span>
+        <span>
+          <a href="{{ '/support' | relative_url }}">Support</a> ·
+          <a href="{{ '/privacy-policy' | relative_url }}">Privacy</a> ·
+          <a href="{{ '/eula' | relative_url }}">Licence</a> ·
+          <a href="{{ '/data-security' | relative_url }}">Security</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

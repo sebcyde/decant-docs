@@ -1,0 +1,18 @@
+title: Decant
+description: Markdown, diagrams and docs-as-code in Confluence.
+baseurl: /decant-docs
+plugins:
+  - jekyll-relative-links
+  - jekyll-optional-front-matter
+  - jekyll-titles-from-headings
+relative_links:
+  enabled: true
+titles_from_headings:
+  strip_title: true
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+exclude:
+  - README.md
